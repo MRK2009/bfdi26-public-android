@@ -79,7 +79,7 @@ function onCreate()
 setProperty('timeTxt.visible',false)
 setProperty('timeTxt.alpha',0)
 setProperty('camGame.bgColor', getColorFromHex('000000'))
-setPropertyFromClass('flixel.FlxG', 'mouse.visible', not mobile)
+setPropertyFromClass('flixel.FlxG', 'mouse.visible', false)
 setObjectCamera('mouse','other')
 setProperty('skipCountdown',true)
 
@@ -153,7 +153,7 @@ setTextBorder('textacc',1.25,'000000')
 addLuaText('textacc',true)
 end
 
-if not mobile then setPropertyFromClass('lime.app.Application', 'current.window.title','BFDI26: '..NAME..'') end
+--if not mobile then setPropertyFromClass('lime.app.Application', 'current.window.title','BFDI26: '..NAME..'') end
 end
 
 function onCreatePost()
@@ -339,7 +339,7 @@ setTextString('textmiss','-'..misses..'')
 setTextString('textacc',''..acc..'%')
 end
 
-if not mobile then setPropertyFromClass('lime.app.Application', 'current.window.title','BFDI26: '..NAME..': SCORE:'..score..' VOTES:'..misses..' ACC:'..acc..'%') end
+--if not mobile then setPropertyFromClass('lime.app.Application', 'current.window.title','BFDI26: '..NAME..': SCORE:'..score..' VOTES:'..misses..' ACC:'..acc..'%') end
 end
 
 gfmiss = false
@@ -362,11 +362,11 @@ setTextString('textmiss','-'..misses..'')
 setTextString('textacc',''..acc..'%')
 end
 
-if not mobile then setPropertyFromClass('lime.app.Application', 'current.window.title','BFDI26: '..NAME..': SCORE:'..score..' VOTES:'..misses..' ACC:'..acc..'%') end
+--if not mobile then setPropertyFromClass('lime.app.Application', 'current.window.title','BFDI26: '..NAME..': SCORE:'..score..' VOTES:'..misses..' ACC:'..acc..'%') end
 end
 
 function onDestroy()
-if not mobile then setPropertyFromClass('lime.app.Application', 'current.window.title','BFDI26') end 
+--if not mobile then setPropertyFromClass('lime.app.Application', 'current.window.title','BFDI26') end 
 end
 
 
