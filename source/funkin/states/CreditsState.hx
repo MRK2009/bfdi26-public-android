@@ -6,6 +6,7 @@ import funkin.shaders.WiggleEffect.WiggleEffectType;
 
 class CreditsState extends MusicBeatState
 {
+	var coolwiggle:WiggleEffect;
 	var bg:FlxSprite;
 	
 	var scrollX:Float = 0;
@@ -107,7 +108,7 @@ class CreditsState extends MusicBeatState
 		var path = 'menus/credits/VERTICAL CREDITS ';
 		for (i in 1...FileSystem.readDirectory(path + 'INDIVIDUAL').length + 1)
 		{
-		    members = new FlxSprite().loadImage(path + 'INDIVIDUAL/split-' + i);
+		    var members = new FlxSprite().loadImage(path + 'INDIVIDUAL/split-' + i);
 		    members.x = 161 * (i - 1);
 	        members.y = 78 * 1;
 	        add(members);
