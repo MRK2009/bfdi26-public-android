@@ -6,7 +6,7 @@
     "camera_speed": 1,
 
     "boyfriend": [1200, -135],
-    "girlfriend": [800, -435],
+    "girlfriend": [1100, -115],
     "opponent": [350,-115],
 
     "camera_boyfriend": [200,145],

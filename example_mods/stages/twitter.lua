@@ -49,7 +49,7 @@ addLuaSprite('ctweet4',false)
 makeLuaSprite('bgground','backgrounds/track26/groundery',-1675,-400)
 addLuaSprite('bgground',false)
 
-createInstance('hell', 'funkin.objects.Character', {290, -460, 'lichen', false})
+createInstance('hell', 'funkin.objects.Character', {390, -260, 'lichen', false})
 addInstance('hell')
 setScrollFactor('hell',0.85,0.85)
 playAnim('hell','idle')
