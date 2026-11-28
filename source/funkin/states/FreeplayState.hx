@@ -35,7 +35,7 @@ class FreeplayState extends MusicBeatState
 	var imgs:FlxTypedGroup<FlxSprite>;
 	var outline:FlxSprite;
 	
-	var outShader = new FlxRuntimeShader(Paths.getTextFromFile('shaders/outline.frag'));
+	var outShader = new FlxRuntimeShader(Paths.getTextFromFile('shaders/animatedOutline.frag'));
 
 	var scrollY:Float = 0;
 	var scrollBar:Null<FlxSprite> = null;
@@ -246,10 +246,7 @@ class FreeplayState extends MusicBeatState
 		outline.setGraphicSize(Std.int(outline.width * 0.1705));
 		outline.updateHitbox();
 		outline.antialiasing = true;
-	    outline.alpha = 0;
 		outline.shader = outShader;
-		outShader.setFloat('dist', 2 / outline.scale.x);
-		outShader.setFloatArray('outlineColor', [1, 1, 1]);
 		add(outline);
 
 		scrollBar = new FlxSprite().generateGraphic(15,250);
@@ -343,8 +340,6 @@ class FreeplayState extends MusicBeatState
 	    if (skipIntro)
 	    {
 		    FlxG.camera.flash(ClientPrefs.data.lightMode ? FlxColor.BLACK : FlxColor.WHITE, 0.5);
-		    canScroll = true;
-		    selected = false;
 		    return;
 		}
 		
@@ -385,6 +380,7 @@ class FreeplayState extends MusicBeatState
 		}));
 	}
 
+	var itime:Float = 0;
 	var allowedToUseMouse:Bool = false;
 	var usingMouse:Bool = false;
 
@@ -396,6 +392,9 @@ class FreeplayState extends MusicBeatState
               for (touch in FlxG.touches.list)
 	             if (touch.justPressed) justTouched = true;
 		#end
+
+		itime += elapsed * 1.3;
+		outShader.iTime = itime;
 		
 		if (FlxG.sound.music.volume < 0.7)
 		FlxG.sound.music.volume += 0.5 * FlxG.elapsed;
