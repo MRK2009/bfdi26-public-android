@@ -100,8 +100,6 @@ class CreditsState extends MusicBeatState
 		scrollBar.screenCenter();
 		scrollBar.x -= 235;
 		scrollBar.y = FlxG.height - 15;
-		scrollBar.alpha = 0;
-		FlxTween.tween(scrollBar, {alpha: 1},1, {ease: FlxEase.circOut});
 		add(scrollBar);
 		scrollBar.scrollFactor.set();
 		scrollBar.color = 0xFF686868;
