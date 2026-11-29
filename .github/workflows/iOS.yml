@@ -25,13 +25,8 @@ jobs:
           haxelib run hmm setup --quiet
           haxelib run hmm install --quiet
 
-      - name: Clean
-        run: |
-          rm -rf export
-          haxelib run lime clean ios
-
       - name: Compile
-        run: haxelib run lime build ios -nosign
+        run: haxelib run lime build ios -nosign -clean
 
       - name: Making ipa file
         run: |
