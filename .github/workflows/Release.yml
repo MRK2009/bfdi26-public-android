@@ -21,10 +21,10 @@ jobs:
       - name: Install Libraries
         run: |
           haxelib install hmm --quiet
-          haxelib run hmm install --quiet --skip-dependencies
+          haxelib run hmm install --quiet
           
       - name: Restore Cache
-        uses: actions/cache@v5
+        uses: actions/cache@main
         with:
           key: cache-android-night
           path: |
@@ -94,9 +94,6 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@main
 
-      - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode_16.4.app
-
       - name: Setup Haxe
         uses: krdlab/setup-haxe@master
         with:
@@ -105,10 +102,10 @@ jobs:
       - name: Install Libraries
         run: |
           haxelib install hmm --quiet
-          haxelib run hmm install --quiet --skip-dependencies
+          haxelib run hmm install --quiet
 
       - name: Compile
-        run: haxelib run lime build ios -nosign
+        run: haxelib run lime build ios -nosign -clean
 
       - name: Making ipa file
         run: |
