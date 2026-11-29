@@ -113,6 +113,9 @@
 	<config:ios category_type="public.app-category.music-games" />
 	<config:mac category_type="public.app-category.music-games" />
 
+	<haxedef name="lime_disable_motion_sensors" />
+	<haxedef name="lime_use_old_deltatime" />
+
 	<!--Enable the Flixel core recording system-->
 	<!--<haxedef name="FLX_RECORD" />-->
 
