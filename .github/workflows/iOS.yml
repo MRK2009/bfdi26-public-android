@@ -25,14 +25,6 @@ jobs:
           haxelib run hmm setup --quiet
           haxelib run hmm install --quiet
 
-      - name: Compile hxcpp
-        run: |
-          cd .haxelib/hxcpp/git/tools/hxcpp
-          haxe compile.hxml
-
-      - name: Rebuild hxcpp
-        run: haxelib run lime rebuild hxcpp
-
       - name: Clean
         run: |
           rm -rf export
