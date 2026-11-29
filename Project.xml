@@ -108,9 +108,10 @@
 	
 	<haxedef name="HXVLC_NO_SHARE_DIRECTORY" if="hxvlc"/>
 
-	<section if="android">
-		<certificate path="bfdi-key.keystore" password="bfditeam" alias="objectshow" alias-password="bfditeam" if="android" unless="debug" />
-	</section>
+	<certificate path="bfdi-key.keystore" password="bfditeam" alias="objectshow" alias-password="bfditeam" if="android" unless="debug" />
+
+	<config:ios category_type="public.app-category.music-games" />
+	<config:mac category_type="public.app-category.music-games" />
 
 	<!--Enable the Flixel core recording system-->
 	<!--<haxedef name="FLX_RECORD" />-->
