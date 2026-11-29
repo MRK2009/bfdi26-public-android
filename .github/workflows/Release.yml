@@ -21,7 +21,7 @@ jobs:
       - name: Install Libraries
         run: |
           haxelib install hmm --quiet
-          haxelib run hmm install --quiet
+          haxelib run hmm install --quiet --skip-dependencies
           
       - name: Restore Cache
         uses: actions/cache@v5
@@ -105,7 +105,7 @@ jobs:
       - name: Install Libraries
         run: |
           haxelib install hmm --quiet
-          haxelib run hmm install --quiet
+          haxelib run hmm install --quiet --skip-dependencies
 
       - name: Compile
         run: haxelib run lime build ios -nosign
