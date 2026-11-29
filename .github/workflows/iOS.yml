@@ -23,7 +23,7 @@ jobs:
         run: |
           haxelib install hmm --quiet
           haxelib run hmm setup --quiet
-          haxelib run hmm install --quiet
+          haxelib run hmm install --quiet --skip-dependencies
 
       - name: Clean
         run: |
