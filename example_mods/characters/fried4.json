@@ -3,8 +3,8 @@
 		{
 			"loop": false,
 			"offsets": [
-				52,
-				58
+				-216.576,
+				-211.098
 			],
 			"anim": "idle",
 			"fps": 24,
@@ -14,8 +14,8 @@
 		{
 			"loop": false,
 			"offsets": [
-				143,
-				47
+				-228.755,
+				-209.126
 			],
 			"anim": "singLEFT",
 			"fps": 24,
@@ -25,8 +25,8 @@
 		{
 			"loop": false,
 			"offsets": [
-				89,
-				218
+				-214.488,
+				-208.203
 			],
 			"anim": "singUP",
 			"fps": 24,
@@ -36,8 +36,8 @@
 		{
 			"loop": false,
 			"offsets": [
-				53,
-				19
+				-238.464,
+				-213.504
 			],
 			"anim": "singDOWN",
 			"fps": 24,
@@ -47,8 +47,8 @@
 		{
 			"loop": false,
 			"offsets": [
-				114,
-				11
+				-203.904,
+				-213.403
 			],
 			"anim": "singRIGHT",
 			"fps": 24,
@@ -58,8 +58,8 @@
 		{
 			"loop": false,
 			"offsets": [
-				22,
-				0
+				-222.05,
+				-209.15
 			],
 			"anim": "reaction",
 			"fps": 24,
@@ -69,8 +69,8 @@
 		{
 			"loop": false,
 			"offsets": [
-				-9,
-				236
+				104.866,
+				-226.218
 			],
 			"anim": "sigma",
 			"fps": 24,
@@ -79,8 +79,8 @@
 		},
 		{
 			"offsets": [
-				85,
-				81
+				-200.488,
+				-204.139
 			],
 			"loop": false,
 			"fps": 24,
@@ -91,8 +91,8 @@
 		{
 			"loop": false,
 			"offsets": [
-				84,
-				82
+				-201.488,
+				-203.139
 			],
 			"anim": "idle-chungus",
 			"fps": 24,
@@ -103,8 +103,8 @@
 		},
 		{
 			"offsets": [
-				-2,
-				-20
+				-210.112,
+				-161.036
 			],
 			"indices": [],
 			"fps": 24,
