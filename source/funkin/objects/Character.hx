@@ -188,6 +188,7 @@ class Character extends FlxSprite
 		flipX = (json.flip_x != isPlayer);
 		healthColorArray = (json.healthbar_colors != null && json.healthbar_colors.length > 2) ? json.healthbar_colors : [161, 161, 161];
 		vocalsFile = json.vocals_file != null ? json.vocals_file : '';
+		vsliceSustains = (json.vslice_sustains == true);
 		originalFlipX = (json.flip_x == true);
 		editorIsPlayer = json._editor_isPlayer;
 
@@ -298,13 +299,9 @@ class Character extends FlxSprite
 
 		super.update(elapsed);
 
-		if (sustaining && !isAnimationNull())
+		if (isAnimationFinished() && vsliceSustains && (getAnimationName().startsWith('sing'))
 		{
-			var atEnd:Bool = !isAnimateAtlas
-				? animation.curAnim.curFrame >= animation.curAnim.numFrames - 1
-				: atlas.anim.curFrame >= atlas.anim.length - 1;
-
-			if (atEnd) animPaused = true;
+			set_animPaused(true);
 		}
 	}
 
