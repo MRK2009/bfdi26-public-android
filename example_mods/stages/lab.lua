@@ -19,14 +19,13 @@ makeLuaSprite('chair','backgrounds/wrongfinger/right/BG splice/chair sized',2175
 addLuaSprite('chair')
 setProperty('chair.alpha',0)
 
-createInstance('GB', 'funkin.objects.Character', {750, 562, 'gbright1', false})
+createInstance('GB', 'funkin.objects.Character', {750, 557, 'gbright1', false})
 addInstance('GB')
 playAnim('GB','idle')
 setProperty('GB.alpha',0)
 
-createInstance('GB2', 'funkin.objects.Character', {2290, 420, 'gbright2', false})
+createInstance('GB2', 'funkin.objects.Character', {2300, 510, 'gbright2', false})
 addInstance('GB2')
-scaleObject('GB2',1.7,1.7)
 setProperty('GB2.alpha',0)
 
 makeLuaSprite('wire','backgrounds/wrongfinger/right/fg wire 1',350,25)

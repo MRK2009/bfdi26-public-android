@@ -1,4 +1,4 @@
-//import funkin.scripting.ModchartAnimateSprite;
+import funkin.scripting.ModchartAnimateSprite;
 
 var sky:FlxSprite;
 var sky_night:FlxSprite;
@@ -7,7 +7,7 @@ var ground:FlxSprite;
 var tail:FlxSprite;
 var shock:FlxSprite;
 var lighting:FlxSprite = new FlxSprite().makeGraphic(FlxG.width * 1.6, FlxG.height * 1.6, 0xff1E0D4A);
-/*
+
 var walkers:Array<FlxSprite> = [];
 var sun:ModchartAnimateSprite;
 var skateboard:ModchartAnimateSprite;
@@ -17,7 +17,7 @@ var pretzel:ModchartAnimateSprite;
 var ink:ModchartAnimateSprite;
 var wwft:ModchartAnimateSprite;
 var stencil:ModchartAnimateSprite;
-*/
+
 var card:FlxSprite;
 var darnell:FlxSprite;
 var clock:FlxSprite;
@@ -54,13 +54,13 @@ function onCreatePost(){
     lighting.scrollFactor.set();
     lighting.screenCenter();
     add(lighting);
-/*
-    sun = new ModchartAnimateSprite(gf.x + 150, gf.y - 1700, 'backgrounds/time-darnell/sun fall assets');
+
+    sun = new ModchartAnimateSprite(gf.x + 150, gf.y - 1000, 'backgrounds/time-darnell/sun fall assets');
     sun.addAnim('fall', '2background/sunfall', 24, false);
     sun.visible = false;
     addBehindGF(sun);
 
-    skateboard = new ModchartAnimateSprite(0, gf.y, 'backgrounds/time-darnell/walkers/sboard');
+    skateboard = new ModchartAnimateSprite(0, gf.y + 250, 'backgrounds/time-darnell/walkers/sboard');
     skateboard.addAnim('idle', '2background/skateboard', 24, true);
     skateboard.playAnim('idle');
     insert(game.members.indexOf(lighting), skateboard);
@@ -86,7 +86,7 @@ function onCreatePost(){
     }
     addBehindGF(xiru);
 
-    ink = new ModchartAnimateSprite(-470, -430, 'backgrounds/time-darnell/walkers/inky');   
+    ink = new ModchartAnimateSprite(-260, 480, 'backgrounds/time-darnell/walkers/inky');   
     ink.addAnim('walk', '2background/inkclimb', 24, false);
     ink.animation.finishCallback = (a)->{
         switch(a){
@@ -97,7 +97,7 @@ function onCreatePost(){
     ink.visible = false;
     addBehindDad(ink);
 
-    pretzel = new ModchartAnimateSprite(170, -280, 'backgrounds/time-darnell/walkers/pretzel');   
+    pretzel = new ModchartAnimateSprite(175, 765, 'backgrounds/time-darnell/walkers/pretzel');   
     pretzel.addAnim('walk', '2background/pretzelclimb', 24, false);
     pretzel.animation.finishCallback = (a)->{
         switch(a){
@@ -108,12 +108,12 @@ function onCreatePost(){
     pretzel.visible = false;
     addBehindDad(pretzel);
 
-    wwft = new ModchartAnimateSprite(3200, 960, 'backgrounds/time-darnell/walkers/butts with booty butts');   
+    wwft = new ModchartAnimateSprite(3400, 960, 'backgrounds/time-darnell/walkers/butts with booty butts');   
     wwft.addAnim('walk', 'wwftWalk', 24, true);
     wwft.playAnim('walk');
     insert(game.members.indexOf(lighting), wwft);
 
-    stencil = new ModchartAnimateSprite(0, 500, 'backgrounds/time-darnell/walkers/stencil');   
+    stencil = new ModchartAnimateSprite(1350, 700, 'backgrounds/time-darnell/walkers/stencil');   
     stencil.addAnim('idle', '2background/stencilwatch', 24, false);
     stencil.visible = false;
     stencil.animation.finishCallback = (a)->{
@@ -123,7 +123,7 @@ function onCreatePost(){
         }
     }
     insert(game.members.indexOf(lighting), stencil);
-*/
+
     comboGroup.setPosition(1800, 200);
 
 	if (!ClientPrefs.data.hideCards) 
@@ -156,7 +156,7 @@ function onCreatePost(){
     insert(0, clock);
     }
 }
-/*
+
 function onBeatHit(){
     if (xiru.animation.curAnim.name == 'sit' && xiruSitting){
         if (FlxG.random.bool(5)){
@@ -164,7 +164,7 @@ function onBeatHit(){
         }
     }
 }
-*/
+
 var curPhase:String = 'start';
 function onEvent(name, v1, v2){
     if (name == ''){
@@ -194,7 +194,7 @@ function onEvent(name, v1, v2){
                 new FlxTimer().start(0.3, function(){
                     xiru.playAnim('sun');
                 });
-            case 'chorus': gf.idleSuffix = '-alt';/*
+            case 'chorus': gf.idleSuffix = '-alt';
             case 'pretzel':
                 pretzel.visible = true;
                 pretzel.playAnim('walk');
@@ -206,7 +206,7 @@ function onEvent(name, v1, v2){
             case 'wwft': FlxTween.tween(wwft, {x: -200}, 13, {onComplete: function(){wwft.kill();}});
             case 'stencil':
                 stencil.playAnim('idle');
-                stencil.visible = true;*/
+                stencil.visible = true;
             case 'shake':
                 game.camGame.shake(0.01, 0.4);
         }
