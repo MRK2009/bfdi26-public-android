@@ -26,6 +26,7 @@ typedef CharacterFile = {
 	var no_antialiasing:Bool;
 	var healthbar_colors:Array<Int>;
 	var vocals_file:String;
+	@:optional var vslice_sustains:Null<Bool>;
 	@:optional var _editor_isPlayer:Null<Bool>;
 }
 
@@ -71,6 +72,7 @@ class Character extends FlxSprite
 
 	public var hasMissAnimations:Bool = false;
 	public var vocalsFile:String = '';
+	public var vsliceSustains:Bool = false;
 
 	//Used on Character Editor
 	public var imageFile:String = '';
@@ -295,6 +297,15 @@ class Character extends FlxSprite
 			playAnim('$name-loop');
 
 		super.update(elapsed);
+
+		if (sustaining && !isAnimationNull())
+		{
+			var atEnd:Bool = !isAnimateAtlas
+				? animation.curAnim.curFrame >= animation.curAnim.numFrames - 1
+				: atlas.anim.curFrame >= atlas.anim.length - 1;
+
+			if (atEnd) animPaused = true;
+		}
 	}
 
 	inline public function isAnimationNull():Bool
