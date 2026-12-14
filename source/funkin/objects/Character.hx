@@ -299,7 +299,7 @@ class Character extends FlxSprite
 
 		super.update(elapsed);
 
-		if (isAnimationFinished() && vsliceSustains && (getAnimationName().startsWith('sing'))
+		if (isAnimationFinished() && vsliceSustains && getAnimationName().startsWith('sing'))
 		{
 			set_animPaused(true);
 		}
