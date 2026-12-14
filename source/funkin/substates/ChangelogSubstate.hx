@@ -43,7 +43,7 @@ class ChangelogSubstate extends MusicBeatSubstate
 
 		var changelogText = new FlxText(0, 50, fourndb.width * 0.7, Paths.getTextFromFile('images/menus/freeplay/changelog/changelogText.txt'), 30);
 		changelogText.font = Paths.font('flashing.ttf');
-		changelogText.wordWrap = true
+		changelogText.wordWrap = true;
 		add(changelogText);
 
 		var two = new FlxText(0, 0, 0, '(Press ENTER for the full list!)', 20);
