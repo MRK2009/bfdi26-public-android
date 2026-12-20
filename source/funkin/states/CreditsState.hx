@@ -1,12 +1,9 @@
 package funkin.states;
 
 import flixel.FlxObject;
-import funkin.shaders.WiggleEffect;
-import funkin.shaders.WiggleEffect.WiggleEffectType;
 
 class CreditsState extends MusicBeatState
 {
-	var coolwiggle:WiggleEffect;
 	var title:FlxSprite;
 	
 	var scrollX:Float = 0;
@@ -91,12 +88,6 @@ class CreditsState extends MusicBeatState
 		FlxG.camera.bgColor = 0xFF424242;
 		FlxG.camera.antialiasing = ClientPrefs.data.antialiasing;
 		
-		coolwiggle = new WiggleEffect();
-		coolwiggle.effectType = WiggleEffectType.DREAMY;
-		coolwiggle.waveAmplitude = 0.4;
-		coolwiggle.waveFrequency = 2;
-		coolwiggle.waveSpeed = 1.5;
-		
 		scrollBar = new FlxSprite().generateGraphic(250,28);
 		scrollBar.x = 0;
 		scrollBar.y = 692;
@@ -119,7 +110,6 @@ class CreditsState extends MusicBeatState
 		title = new FlxSprite().loadImage(path + 'TITLE');
 		title.x = FlxG.width / 2 - title.width / 2;
 		title.scrollFactor.set();
-		///title.shader = coolwiggle.shader;
 		add(title);
 
 		credits = new FlxTypedGroup<FlxObject>();
@@ -127,7 +117,7 @@ class CreditsState extends MusicBeatState
 
         for (i in 0...descriptions.length)
         {
-            var hitbox = new FlxObject((161 * i) + (161 - 156) / 2, 167, 156, 97);
+            var hitbox = new FlxObject((161 * i) + (161 - 156) / 2, 140, 156, 97);
             credits.add(hitbox);
         }
 
@@ -143,7 +133,6 @@ class CreditsState extends MusicBeatState
 
 		#if mobile
 		addVirtualPad(NONE, CREDIT);
-		virtualPad.alpha = 0.3;
 		#end	
 
 		Paths.clearUnusedMemory();
@@ -244,24 +233,21 @@ class CreditsState extends MusicBeatState
 		});
 	}
 
-	//this is so stupid
 	function mouseOverlap(obj:FlxObject = null, ?cam:FlxCamera = null):Bool 
 	{
         if (obj == null) return false;
-        return ((FlxG.mouse.getScreenPosition(cam).x > obj.x && FlxG.mouse.getScreenPosition(cam).x < obj.x+obj.width) && (FlxG.mouse.getScreenPosition(cam).y > obj.y && FlxG.mouse.getScreenPosition(cam).y < obj.y+obj.height));
-    }
+        return obj.overlapsPoint(FlxG.mouse.getWorldPosition(cam != null ? cam : FlxG.camera));
+	}
 
-	function mouseOverlapsGroup(grp:FlxTypedGroup<Dynamic> = null, ?cam:FlxCamera = null):Bool 
+    function mouseOverlapsGroup(grp:FlxTypedGroup<Dynamic> = null, ?cam:FlxCamera = null):Bool 
 	{
         if (grp == null) return false;
 
-        for (obj in grp.members) 
-		{
-            if ((FlxG.mouse.getScreenPosition(cam).x > obj.x && FlxG.mouse.getScreenPosition(cam).x < obj.x+obj.width) && (FlxG.mouse.getScreenPosition(cam).y > obj.y && FlxG.mouse.getScreenPosition(cam).y < obj.y+obj.height)) return true;
-        }
+        for (obj in grp.members)
+			if (mouseOverlap(obj, cam)) return true;
 
         return false;
-    }
+	}
 }
 
 class CreditFrame extends FlxSpriteGroup 
@@ -296,7 +282,7 @@ class CreditFrame extends FlxSpriteGroup
 
     override function update(elapsed:Float) 
 	{
-        this.setPosition(FlxG.mouse.x, FlxG.mouse.y + 20);
+        this.setPosition(FlxG.mouse.x - 10, FlxG.mouse.y + 20);
 
 		super.update(elapsed);
     }
