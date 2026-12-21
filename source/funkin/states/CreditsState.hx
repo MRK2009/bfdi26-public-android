@@ -188,7 +188,6 @@ class CreditsState extends MusicBeatState
 		title.color = FlxColor.fromHSL(amount, 1, 0.5, 1);
 
 		if (controls.BACK && !stop) goodbye();
-		coolwiggle.update(elapsed);
 
 		if (mouseOverlapsGroup(credits)) 
 		{
