@@ -15,8 +15,9 @@
     },
     {
       "name": "openfl",
-      "type": "haxelib",
-      "version": "9.4.1"
+      "type": "git",
+	  "ref": "develop",
+	  "url": "https://github.com/TheLagKing/openfl-mobile-fix"
     },
     {
       "name": "flixel-addons",
