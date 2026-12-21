@@ -53,7 +53,6 @@ class CreditsState extends MusicBeatState
 		["Composer", "https://x.com/EmperorKhanz"],
 		["Composer", "https://x.com/jreyb09"],
 		["Coder", "https://x.com/Kobalts19"],
-		["Composer", "https://x.com/EmperorKhanz"],
 		["Composer", "https://x.com/nerdemoji2763"],
 		["Composer, Chromatics", "https://youtube.com/@pt_award"],
 		["Chromatics, Voice Actor", "https://x.com/BigAndRotund"],
@@ -175,14 +174,14 @@ class CreditsState extends MusicBeatState
 				usingMouse = false;
 				allowedToUseMouse = false;
 			}
-			if (usingMouse && FlxG.mouse.deltaViewX != 0) scrollX += FlxG.mouse.deltaViewX * (maxScroll / (FlxG.width - scrollBar.width));
+			if (usingMouse) scrollX = ((FlxG.width / 2 + (FlxG.mouse.screenX - FlxG.width / 2) / FlxG.camera.zoom - scrollBar.width / 2) / (FlxG.width - scrollBar.width)) * maxScroll;
 		}
 			
 		scrollX = Math.max(0, Math.min(scrollX, maxScroll));
-		
-		scrollBar.x = FlxMath.lerp(scrollBar.x, (scrollX / maxScroll) * (FlxG.width - scrollBar.width), 0.10);
-		FlxG.camera.scroll.x = FlxMath.lerp(FlxG.camera.scroll.x, scrollX, 0.07);
 
+		scrollBar.x = FlxMath.lerp(scrollBar.x, (scrollX / maxScroll) * (FlxG.width - scrollBar.width), 1 - Math.exp(-elapsed * 40));
+		FlxG.camera.scroll.x = FlxMath.lerp(FlxG.camera.scroll.x, scrollX, 1 - Math.exp(-elapsed * 14));
+		
 		amount += elapsed * 20;
 		if (amount >= 360) amount = 0;
 		title.color = FlxColor.fromHSL(amount, 1, 0.5, 1);
@@ -281,7 +280,7 @@ class CreditFrame extends FlxSpriteGroup
 
     override function update(elapsed:Float) 
 	{
-        this.setPosition(FlxG.mouse.x - 10, FlxG.mouse.y + 20);
+        this.setPosition(FlxG.mouse.x - 20, FlxG.mouse.y + 30);
 
 		super.update(elapsed);
     }
