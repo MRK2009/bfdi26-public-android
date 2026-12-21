@@ -239,7 +239,7 @@ class FreeplayState extends MusicBeatState
 
 		var end = new FlxSprite().loadImage('menus/freeplay/end');
 		end.screenCenter();
-		end.y = imgs.members[imgs.length - 1].y - 50;
+		end.y = imgs.members[imgs.length - 1].y + 100;
 		add(end);
 		end.antialiasing = ClientPrefs.data.antialiasing;
 		
@@ -1205,6 +1205,8 @@ class SelectedThumb extends MusicBeatSubstate
 				}});
 			}
 		}
+
+		if (justTouched && typer.state != FINISHED && typer.state != EMPTY) typer.skip();
 
 		//i dont care
 		if (webSound != null && !FlxG.save.data.webcrasherSecret) 
