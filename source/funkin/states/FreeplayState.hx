@@ -38,6 +38,7 @@ class FreeplayState extends MusicBeatState
 	var outShader = new FlxRuntimeShader(Paths.getTextFromFile('shaders/animatedOutline.frag'));
 
 	var scrollY:Float = 0;
+	var maxScroll:Float = 0;
 	var scrollBar:Null<FlxSprite> = null;
 
 	var canScroll:Bool = true;
@@ -238,7 +239,7 @@ class FreeplayState extends MusicBeatState
 
 		var end = new FlxSprite().loadImage('menus/freeplay/end');
 		end.screenCenter();
-		end.y = imgs.members[28].y + 400;
+		end.y = imgs.members[imgs.length - 1].y - 50;
 		add(end);
 		end.antialiasing = ClientPrefs.data.antialiasing;
 		
@@ -258,6 +259,7 @@ class FreeplayState extends MusicBeatState
 		add(scrollBar);
 		scrollBar.scrollFactor.set();
 		scrollBar.color = ClientPrefs.data.lightMode ? 0xFF878787 : 0xFF666666;
+	    maxScroll = Math.max(0, (end.y + end.height) - FlxG.height);
 		
 		Paths.clearUnusedMemory();
 
@@ -429,12 +431,12 @@ class FreeplayState extends MusicBeatState
 					usingMouse = false;
 					allowedToUseMouse = false;
 				}
-				if (usingMouse && FlxG.mouse.deltaViewY != 0) scrollY += FlxG.mouse.deltaViewY * 4.1;
+				if (usingMouse && FlxG.mouse.deltaViewY != 0) scrollY += FlxG.mouse.deltaViewY * (maxScroll / (FlxG.height - scrollBar.height));
 			}
 			
-			scrollY = Math.max(0, Math.min(scrollY, (usingMouse ? 5000 : 1600)));
-
-			scrollBar.y = FlxMath.lerp(scrollBar.y, scrollY/3.36, 0.10);
+			scrollY = Math.max(0, Math.min(scrollY, maxScroll));
+			
+			scrollBar.y = FlxMath.lerp(scrollBar.y, (maxScroll > 0 ? scrollY / maxScroll : 0) * (FlxG.height - scrollBar.height), 0.10);
 			FlxG.camera.scroll.y = FlxMath.lerp(FlxG.camera.scroll.y, scrollY, 0.07);
 
 			for (thumbnails in imgs.members) 
