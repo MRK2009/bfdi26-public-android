@@ -36,10 +36,10 @@ class ChangelogSubstate extends MusicBeatSubstate
 
 		var fourndb = new FlxSprite().loadFrames('menus/freeplay/changelog/blue baby and bubs cute');
 		fourndb.addAndPlay('i', 'baby n bubs instance 1');
-		fourndb.setScale(0.7, 0.7);
+		fourndb.setScale(0.9, 0.9);
 		fourndb.x = FlxG.width - fourndb.width - 75;
 		fourndb.screenCenter(Y);
-		fourndb.y += 180;
+		fourndb.y += 150;
 		add(fourndb);
 
 		var changelogText = new FlxText(0, 0, fourndb.width * 0.9, Paths.getTextFromFile('images/menus/freeplay/changelog/changelogText.txt'), 30);
