@@ -116,7 +116,7 @@ class CreditsState extends MusicBeatState
 
         for (i in 0...descriptions.length)
         {
-            var hitbox = new FlxObject((161 * i) + (161 - 156) / 2, 140, 156, 97);
+            var hitbox = new FlxObject((161 * i) + (161 - 140) / 2, 80, 140, 70);
             credits.add(hitbox);
         }
 
@@ -174,7 +174,7 @@ class CreditsState extends MusicBeatState
 				usingMouse = false;
 				allowedToUseMouse = false;
 			}
-			if (usingMouse) scrollX = ((FlxG.width / 2 + (FlxG.mouse.screenX - FlxG.width / 2) / FlxG.camera.zoom - scrollBar.width / 2) / (FlxG.width - scrollBar.width)) * maxScroll;
+			if (usingMouse && FlxG.mouse.deltaViewX != 0) scrollX += FlxG.mouse.deltaViewX * (maxScroll / (FlxG.width - scrollBar.width));
 		}
 			
 		scrollX = Math.max(0, Math.min(scrollX, maxScroll));
@@ -261,7 +261,7 @@ class CreditFrame extends FlxSpriteGroup
         frameSprite.alpha = 0.5;
         add(frameSprite);
 
-        text = new FlxText(0, 0, 156, "p", 28);
+        text = new FlxText(0, 0, 150, "p", 28);
         text.setFormat(Paths.font('YouTubeSansRegular.otf'), 28);
         text.wordWrap = true;
         text.bold = true;
@@ -280,7 +280,7 @@ class CreditFrame extends FlxSpriteGroup
 
     override function update(elapsed:Float) 
 	{
-        this.setPosition(FlxG.mouse.x - 20, FlxG.mouse.y + 30);
+        this.setPosition(FlxG.mouse.x - 40, FlxG.mouse.y + 30);
 
 		super.update(elapsed);
     }
