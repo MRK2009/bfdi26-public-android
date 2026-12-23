@@ -239,7 +239,7 @@ class FreeplayState extends MusicBeatState
 
 		var end = new FlxSprite().loadImage('menus/freeplay/end');
 		end.screenCenter();
-		end.y = imgs.members[imgs.length - 1].y + 200;
+		end.y = imgs.members[imgs.length - 1].y + 350;
 		add(end);
 		end.antialiasing = ClientPrefs.data.antialiasing;
 		
