@@ -39,7 +39,7 @@ class FlxHitbox extends FlxMobileInputManager
 		var buttonHeight:Int = activateSpaceButton ? Std.int(FlxG.height * 0.75) : FlxG.height;
 		var hitboxY:Int = activateSpaceButton ? Std.int(FlxG.height / 4) : 0;
 
-		AlphaThing = ClientPrefs.data.hitboxalpha;
+		AlphaThing = ClientPrefs.data.showHitbox ? 0.2 : 0;
 		for (button in Reflect.fields(this))
 		{
 			if (Std.isOfType(Reflect.field(this, button), FlxButton))
@@ -112,8 +112,8 @@ class FlxHitbox extends FlxMobileInputManager
 		}
 		hint.onUp.callback = hint.onOut.callback = function()
 		{
-			if (hint.alpha != 0.00001)
-				hint.alpha = 0.00001;
+			if (hint.alpha != 0)
+				hint.alpha = 0;
 		}
 		#if FLX_DEBUG
 		hint.ignoreDrawDebug = true;
