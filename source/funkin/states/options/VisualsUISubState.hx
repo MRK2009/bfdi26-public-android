@@ -77,7 +77,6 @@ class VisualsUISubState extends BaseOptionsMenu
 			'showHitbox',
 			'bool');
 		addOption(option);
-		option.onChange = onChangeHitbox;
 		
 		//#if !mobile
 		var option:Option = new Option('FPS Counter',
@@ -104,12 +103,7 @@ class VisualsUISubState extends BaseOptionsMenu
 
 		super();
 	}
-
-	function onChangeHitbox()
-	{
-		ClientPrefs.data.hitboxalpha = ClientPrefs.data.showHitbox ? 0.2 : 0;
-	}
-
+	
 	//#if !mobile
 	function onChangeFPSCounter()
 	{
