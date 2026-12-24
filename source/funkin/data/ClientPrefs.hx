@@ -15,12 +15,7 @@ import mobile.flixel.input.FlxMobileInputID;
 	public var opponentStrums:Bool = true;
 	public var screensaver:Bool = true;
 	public var padalpha:Float = 0.5;
-	public var hitboxalpha:Float = 0.2;
-	#if mobile
-	public var altControls:Bool = false;
-	public var altCCustom:String = "middle";
-	public var altCType:String = "space";
-	#end
+	public var showHitbox:Bool = true;
 	public var lightMode:Bool = false;
 	public var skipBoot:Bool = true;
 	public var showFPS:Bool = #if debug true #else false #end; //looks better

@@ -71,6 +71,12 @@ class VisualsUISubState extends BaseOptionsMenu
 		option.changeValue = 0.1;
 		option.decimals = 1;
 		addOption(option);
+
+		var option:Option = new Option('Show Hitbox',
+			'If unchecked, hides Hitbox Controls.',
+			'showHitbox',
+			'bool');
+		addOption(option);
 		
 		//#if !mobile
 		var option:Option = new Option('FPS Counter',
@@ -97,7 +103,7 @@ class VisualsUISubState extends BaseOptionsMenu
 
 		super();
 	}
-
+	
 	//#if !mobile
 	function onChangeFPSCounter()
 	{

@@ -39,10 +39,10 @@ class ChangelogSubstate extends MusicBeatSubstate
 		fourndb.setScale(0.9, 0.9);
 		fourndb.x = FlxG.width - fourndb.width - 75;
 		fourndb.screenCenter(Y);
-		fourndb.y += 150;
+		fourndb.y += 130;
 		add(fourndb);
 
-		var changelogText = new FlxText(0, 0, fourndb.width * 0.9, Paths.getTextFromFile('images/menus/freeplay/changelog/changelogText.txt'), 30);
+		var changelogText = new FlxText(0, 50, fourndb.width * 0.9, Paths.getTextFromFile('images/menus/freeplay/changelog/changelogText.txt'), 30);
 		changelogText.font = Paths.font('flashing.ttf');
 		changelogText.wordWrap = true;
 		add(changelogText);

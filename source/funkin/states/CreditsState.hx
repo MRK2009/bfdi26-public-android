@@ -116,7 +116,7 @@ class CreditsState extends MusicBeatState
 
         for (i in 0...descriptions.length)
         {
-            var hitbox = new FlxObject((161 * i) + (161 - 140) / 2, 80, 140, 70);
+            var hitbox = new FlxObject((161 * i) + (161 - 135) / 2, 100, 135, 70);
             credits.add(hitbox);
         }
 
@@ -179,8 +179,8 @@ class CreditsState extends MusicBeatState
 			
 		scrollX = Math.max(0, Math.min(scrollX, maxScroll));
 
-		scrollBar.x = FlxMath.lerp(scrollBar.x, (scrollX / maxScroll) * (FlxG.width - scrollBar.width), 1 - Math.exp(-elapsed * 40));
-		FlxG.camera.scroll.x = FlxMath.lerp(FlxG.camera.scroll.x, scrollX, 1 - Math.exp(-elapsed * 14));
+		scrollBar.x = FlxMath.lerp(scrollBar.x, (scrollX / maxScroll) * (FlxG.width - scrollBar.width), 0.10);
+		FlxG.camera.scroll.x = FlxMath.lerp(FlxG.camera.scroll.x, scrollX, 0.07);
 		
 		amount += elapsed * 20;
 		if (amount >= 360) amount = 0;
